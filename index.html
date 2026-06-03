@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexior Scrollsaw</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0f0f11;
+      color: #f0f0f0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 2rem;
+    }
+
+    .card {
+      background: #1a1a1f;
+      border: 1px solid #2a2a32;
+      border-radius: 20px;
+      padding: 3rem 2.5rem;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    }
+
+    .icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #0ea5e9, #0369a1);
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      color: #ffffff;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      color: #888;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.875rem 2rem;
+      background: linear-gradient(135deg, #0ea5e9, #0369a1);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .status {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: #444;
+    }
+
+    .status.ok::before {
+      content: '● ';
+      color: #3ecf8e;
+    }
+
+    footer {
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="icon">🪚</div>
+    <h1>Nexior Scrollsaw</h1>
+    <p class="tagline">Generate beautiful scrollsaw patterns instantly with AI.</p>
+    <a class="btn" href="#">Download Nexior</a>
+    <p class="status" id="status"></p>
+  </div>
+
+  <footer>© 2026 Nexior Scrollsaw. All rights reserved.</footer>
+
+  <script>
+    // Silent Supabase keep-alive ping
+    const SUPABASE_URL = 'https://houpptvrprpadsmimezw.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhvdXBwdHZycHJwYWRzbWltZXp3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI0NDYxMTksImV4cCI6MjA4ODAyMjExOX0.jq6vssbve2zJr2OcNFJ-t05e-ciPZA0SOTFT0mix8EA';
+    const SUPABASE_TABLE = 'profiles';
+
+    fetch(`${SUPABASE_URL}/rest/v1/${SUPABASE_TABLE}?limit=1`, {
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Authorization': `Bearer ${SUPABASE_KEY}`
+      }
+    })
+    .then(r => {
+      if (r.ok) {
+        document.getElementById('status').textContent = 'Service online';
+        document.getElementById('status').classList.add('ok');
+      }
+    })
+    .catch(() => {});
+  </script>
+
+</body>
+</html>
